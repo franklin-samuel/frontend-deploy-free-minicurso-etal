@@ -1,25 +1,204 @@
+:root {
+  --paper: #e8edf1;
+  --card: #fbfcfd;
+  --ink: #111c2e;
+  --muted: #546075;
+  --line: #c9d2dc;
+  --lost: #d6343f;
+  --found: #0d7f70;
+  --mark: #ffd43b;
+  --radius: 14px;
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --text: "Instrument Sans", system-ui, sans-serif;
+}
+
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f7; color: #1f2933; }
-main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
-ul { list-style: none; padding: 0; display: grid; gap: 12px; }
-h1 { margin-top: 0; }
-h2, h3 { margin: 0; }
-p { margin: 0; }
 
-.card { background: #fff; border-radius: 8px; padding: 16px; display: grid; gap: 8px; box-shadow: 0 1px 3px rgb(0 0 0 / 0.1); }
-.card.resolved { opacity: 0.6; }
-.form { margin-bottom: 16px; }
-.row { display: flex; gap: 8px; flex-wrap: wrap; }
-.filters { margin: 16px 0; }
+body {
+  margin: 0;
+  font-family: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
 
-input, select, textarea, button { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd2d9; }
-textarea { min-height: 70px; resize: vertical; }
-button { background: #2563eb; color: #fff; border-color: #2563eb; cursor: pointer; }
-button.secondary { background: #fff; color: #1f2933; border-color: #cbd2d9; }
-button.danger { background: #fff; color: #b91c1c; border-color: #b91c1c; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
 
-.badge { justify-self: start; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; color: #fff; }
-.badge.lost { background: #dc2626; }
-.badge.found { background: #16a34a; }
-.error { color: #b91c1c; background: #fee2e2; padding: 8px 12px; border-radius: 6px; }
-small { color: #52606d; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.page { max-width: 1120px; margin: 0 auto; padding: 40px 16px 80px; }
+
+/* ---------- Masthead ---------- */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+  margin-bottom: 32px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.masthead h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(3.25rem, 11vw, 7rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.tally { display: flex; align-items: baseline; gap: 12px; }
+.tally strong {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  line-height: 1;
+  padding: 0 10px 2px;
+  background: var(--mark);
+  font-variant-numeric: tabular-nums;
+}
+.tally span { color: var(--muted); max-width: 9ch; line-height: 1.2; }
+
+/* ---------- Layout ---------- */
+.layout { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 880px) {
+  .layout { grid-template-columns: 340px minmax(0, 1fr); gap: 48px; }
+  .side { position: sticky; top: 24px; }
+}
+
+/* ---------- Form ---------- */
+.panel {
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.panel h2 { font-family: var(--display); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.01em; }
+
+.field { display: grid; gap: 6px; }
+.field span { font-size: 0.875rem; font-weight: 600; }
+
+input[type="text"], input:not([type]), textarea {
+  font: inherit;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+input::placeholder, textarea::placeholder { color: #8a95a6; }
+input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--mark); }
+textarea { min-height: 84px; resize: vertical; }
+
+.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border: 0; margin: 0; padding: 4px; background: var(--paper); border-radius: 12px; }
+.seg { position: relative; text-align: center; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; inset: 0; }
+.seg span { display: block; padding: 10px 0; border-radius: 9px; font-weight: 600; color: var(--muted); transition: background 0.15s, color 0.15s; }
+.seg.lost input:checked + span { background: var(--lost); color: #fff; }
+.seg.found input:checked + span { background: var(--found); color: #fff; }
+.seg input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- Buttons ---------- */
+button { font: inherit; font-weight: 600; cursor: pointer; border-radius: 10px; padding: 10px 16px; border: 1.5px solid var(--ink); transition: transform 0.12s, background 0.12s; }
+button:active { transform: scale(0.97); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+button.primary { background: var(--ink); color: #fff; }
+button.primary:hover { background: #22324d; }
+button.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+button.ghost:hover { border-color: var(--ink); }
+button.ghost.danger { color: var(--lost); }
+button.ghost.danger:hover { border-color: var(--lost); background: #fdeced; }
+
+/* ---------- Filters ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 24px; }
+.filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter button { padding: 6px 14px; border-radius: 999px; border-color: var(--line); background: transparent; color: var(--muted); font-weight: 500; }
+.filter button:hover { border-color: var(--ink); color: var(--ink); }
+.filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ---------- Messages ---------- */
+.error { background: #fdeced; border: 1.5px solid var(--lost); color: #8f1f28; padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; }
+.empty { color: var(--muted); padding: 32px 0; max-width: 40ch; }
+
+/* ---------- Tickets ---------- */
+.tickets { display: grid; gap: 20px; }
+
+.ticket {
+  --tone: var(--lost);
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.ticket.found { --tone: var(--found); }
+.ticket.resolved { --tone: #7b8798; }
+
+.stub {
+  background: var(--tone);
+  color: #fff;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  border-right: 2px dashed var(--ink);
+}
+.stub .kind { font-family: var(--display); font-weight: 800; font-stretch: 75%; font-size: 1.5rem; line-height: 1; letter-spacing: -0.01em; }
+.stub time { font-size: 0.875rem; font-weight: 500; opacity: 0.92; }
+
+/* perforation notches */
+.stub::before, .stub::after {
+  content: "";
+  position: absolute;
+  left: 112px;
+  width: 20px;
+  height: 20px;
+  margin-left: -11px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+.stub::before { top: -11px; }
+.stub::after { bottom: -11px; }
+
+.body { padding: 16px 20px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.body h3 { font-family: var(--display); font-weight: 700; font-size: 1.375rem; line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.body p { max-width: 62ch; overflow-wrap: anywhere; }
+.ticket.resolved .body h3 { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--muted); }
+.done { justify-self: start; font-size: 0.8125rem; font-weight: 600; padding: 1px 10px; border-radius: 999px; background: var(--paper); color: var(--muted); }
+
+.meta { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 0.9375rem; }
+.meta div { display: flex; gap: 6px; min-width: 0; }
+.meta dt { color: var(--muted); }
+.meta dd { font-weight: 500; overflow-wrap: anywhere; }
+
+.actions { margin-top: 6px; }
+.actions button { padding: 8px 14px; font-size: 0.9375rem; }
+
+@media (max-width: 560px) {
+  .ticket { grid-template-columns: 1fr; }
+  .stub { flex-direction: row; align-items: baseline; border-right: 0; border-bottom: 2px dashed var(--ink); padding: 12px 16px; }
+  .stub::before, .stub::after { left: auto; margin-left: 0; top: 36px; bottom: auto; }
+  .stub::before { left: -11px; }
+  .stub::after { right: -11px; }
+  .page { padding-top: 24px; }
+  .panel { box-shadow: 4px 4px 0 var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  html { scroll-behavior: auto; }
+}
